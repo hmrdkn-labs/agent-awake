@@ -126,6 +126,14 @@ source width) and 1024; the tool does not make 2400.
 | 36 | FAQ "How do I remove it?" was dropped. Disconnect removing hooks is claim 8, but nothing in the README or the UI shows how the helper or the app is removed (`HelperInstaller.unregister()` in `Helper.swift` 41 has no caller). | `Sources/AgentAwakeApp` (grep for `HelperInstaller.`) | NOT ON PAGE: open question for the owner |
 | 37 | More tools by hmrdkn-labs: five sibling tools, names and one-line pitches verbatim, in order. Each pitch is condensed from that site's own title, meta description and h1 (read live 2026-11-28). | `~/workspace/sandbox/orchestration-2026-11-28/siblings.md` | OK (owner's ask) |
 | 38 | Illustration alt text (`site/src/index.html` 18, 88, 165, 352, 431; og:image:alt at 18): each starts "Illustration:" and describes the painting's subject (laptop at a night desk; closed laptop in a bag on a night train; phone on a bedside table; the desk at first light), not product UI. | The generated paintings themselves and their prompts; "Real vs missing" above | OK (artwork, not screenshots) |
+| 70 | Pings section: the six channel names are links to ntfy.sh, github.com/Finb/Bark, pushover.net, telegram.org, discord.com, slack.com (all 200 on 2026-11-29, `curl -L`); ntfy, Telegram and Discord carry a monochrome mark, Bark, Pushover and Slack are text only. | Claim 17; "Third-party marks" below | OK |
+| 71 | Caption: the list shows the wording of the pings with `shop` as an example folder. | README.md 127 (`"Claude Code · shop is done"`) | OK |
+| 72 | Ping title is "<agent> · <folder>" in the default (no task titles) setting. | `HookAdapter.swift` 198–204 (`label`), 20 `Config.swift` `taskTitles` | OK |
+| 73 | "… is done" / "Finished after 12m. Nothing else is running, so your Mac can sleep." (the 12m is an example duration; the second sentence appears only when no other session runs). | `Engine.swift` 149–153 (title, body), 81–83 (`sleepNote`), 3–8 (`formatDuration`); hook sends no message for a finished stop, `HookAdapter.swift` 111 | OK |
+| 74 | "… needs you" / "Allow Bash? Your Mac stays awake 15m for you to reply." (tool name is the one the agent asked about; default setting hides command detail). | `Engine.swift` 133–136, 15 (`waitGrace` 15 × 60); `HookAdapter.swift` 213–225 (`needsYouMessage`) | OK |
+| 75 | "… stopped with an error" / "Rate limit" (example of an error code the hook turns into words; sleep note omitted because it is only added when nothing else runs). | `Engine.swift` 146–148; `HookAdapter.swift` 261–268 (`errorDetail`, `rate_limit` → "Rate limit") | OK (example payload value) |
+| 76 | "… went quiet" / "No sign of progress for 10m. It may be stuck." (10m an example). | `Engine.swift` 57–60 | OK |
+| 77 | Caption: prompts stay out of pings unless you opt in. | README.md 127–128; `Config.swift` 20–21 | OK |
 
 
 Left off the page (unresolved, research §8–9): any agent count; the word "free"; competitor
@@ -144,3 +152,16 @@ From `docs/briefs/marketing-audit.md` and the owner's decisions (no agent count,
 - New FAQ before Install: five questions, native `<details>`, no JS. "How do I remove it?" left off (claim 36).
 - Footer `foot-more` line replaced by a "More tools by hmrdkn-labs" section on the night surface above the footer (claim 37). Whiteboard moved there from the footer line.
 - Header nav gets "FAQ".
+
+## Third-party marks
+
+Unmodified apart from one added `fill="currentColor"` on the path (and `aria-hidden`/no `<title>` when inlined in the page; the name next to each mark is real text). Not affiliated with or endorsed by any of these services; the marks are their owners' trademarks. Official brand kits were not downloaded programmatically (telegram.org/brand and discord.com/branding are pages, not stable file URLs); Simple Icons paths are the fallback the brief allows.
+
+| Name | File | Source | Licence | Fetched |
+|---|---|---|---|---|
+| ntfy | `src/assets/pings/ntfy.svg` | https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/ntfy.svg (Simple Icons, source https://ntfy.sh) | Simple Icons CC0 1.0; mark is the ntfy project's (Apache-2.0 code; no brand guideline found) | 2026-11-29 |
+| Telegram | `src/assets/pings/telegram.svg` | Simple Icons `telegram.svg`, source https://telegram.org/tour/screenshots; brand page https://telegram.org/brand | CC0 1.0 wrapper; trademark of Telegram, used only to name the channel | 2026-11-29 |
+| Discord | `src/assets/pings/discord.svg` | Simple Icons `discord.svg`, source and guidelines https://discord.com/branding | CC0 1.0 wrapper; trademark of Discord, used only to name the channel; kept single-colour and unaltered per the branding page | 2026-11-29 |
+| Bark | none (text only) | https://github.com/Finb/Bark | Not in Simple Icons; the repo's app icon is a colour raster app icon with no stated mark licence, so no mark used | 2026-11-29 |
+| Pushover | none (text only) | https://pushover.net/ | Not in Simple Icons; no downloadable brand kit found | 2026-11-29 |
+| Slack | none (text only) | https://slack.com/media-kit | Removed from Simple Icons; Slack's guidelines restrict recolouring the hashtag logo, so text only | 2026-11-29 |
