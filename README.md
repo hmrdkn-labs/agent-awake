@@ -48,7 +48,8 @@ sleeps mid-task and one that burns battery all night with `caffeinate`. Agent Aw
   starts killing apps.
 - **Lid closed (optional).** Keep agents running in your bag. A small privileged helper turns this on only
   while work runs, and turns it off if the battery reaches 10%, gets hot, drains fast (a Mac in a bag), or
-  the app quits. With the lid closed the Mac then goes to sleep.
+  the app quits. It then stays off until you open the lid. In 0.1.3 and 0.1.4 a closed Mac could stay awake
+  after that: don't count on it to sleep a Mac in a bag (a fix is in the next release).
 - **Keep awake presets.** 1h, 2h, 4h, or until you turn it off. These also keep the screen on and unlocked,
   like `caffeinate -d`, for when you're watching or presenting.
 
@@ -173,8 +174,10 @@ small helper does exactly that:
   than 20% an hour.
 - macOS decides to sleep at the moment the lid closes, and doesn't reconsider when the setting is
   restored later. So if the lid is closed at that point and macOS would normally sleep (no external
-  display in use), the helper sleeps the Mac (`pmset sleepnow`, its only other command). Lid-closed mode
+  display in use), the helper asks macOS to sleep the Mac (`pmset sleepnow`, its only other command). Lid-closed mode
   then stays off until you open the lid, so a Mac that cooled down in a bag doesn't start working again.
+- In 0.1.3 and 0.1.4 a closed Mac could stay awake after lid-closed mode turned itself off, so don't count on
+  these limits to sleep a Mac in a bag. A fix is in the next release (see the changelog's "Unreleased").
 - Heat is the real risk in a closed bag. Prefer AC power.
 
 For what the root helper can and cannot do, see [SECURITY.md](SECURITY.md).

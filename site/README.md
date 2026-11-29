@@ -39,9 +39,9 @@ Run it with the Cloudflare token for this Worker only. No account or zone IDs be
 ## Things to keep true
 
 - No claim without a row in the claims table in `NOTES.md`. No agent count, no "free", no competitor names, no star or download counts.
-- The charts draw only rows of the committed strain-log fixtures in `data/`, one point per logged minute. A gap of more than 10 minutes is drawn as a gap, never interpolated. The build never reads `~/.agent-awake`.
+- The charts draw only rows of the committed strain-log fixtures in `data/`. Lines connect recorded readings within each segment; on/off samples are shown for one minute. A gap of more than 10 minutes is left unconnected and no reading is invented for it. The build never reads `~/.agent-awake`.
 - The charts are fully drawn in the markup. JS only adds the scrub readout (pointer or arrow keys); nothing animates.
 - CSP stays strict: no inline script or style, no third-party origins.
-- Phone first load stays under 300 KB.
+- Phone first load stays under 200 KB.
 - Colour pairs stay at 4.5:1 for text and 3:1 for UI and focus. Two font families, three sizes below the hero.
 - If the agent list changes in `Sources/AgentAwakeCore/AgentCatalog.swift` or the README table, update `scripts/agent-graphic.json` (name, link, signals, whether its hook can wait) and claims 40–43 in `NOTES.md`.

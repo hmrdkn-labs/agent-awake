@@ -530,7 +530,7 @@ async function pageChecks(browser) {
       const kb = bytes / 1024;
       const top = detail.sort((a, b) => b[1] - a[1]);
       extra.transfer = { kb: +kb.toFixed(1), files: top.slice(0, 12) };
-      record('first-load transfer @390 < 300 KB (excl. video)', kb < 300, `${kb.toFixed(1)} KB; largest: ${top.slice(0, 3).map((d) => `${d[0]} ${(d[1] / 1024).toFixed(1)}KB`).join(', ')}`);
+      record('first-load transfer @390 < 200 KB (excl. video)', kb < 200, `${kb.toFixed(1)} KB; largest: ${top.slice(0, 3).map((d) => `${d[0]} ${(d[1] / 1024).toFixed(1)}KB`).join(', ')}`);
       const bannedRes = [['{{', /\{\{/], ['TODO', /\bTODO\b/], ['TBD', /\bTBD\b/], ['XX', /\bXX+\b/], ['IPv4-shaped string', /\b\d{1,3}(?:\.\d{1,3}){3}\b/]];
       const hits = bannedRes.filter(([, re]) => re.test(s.text)).map(([n, re]) => `${n}: "${(s.text.match(re) || [''])[0]}"`);
       record('page text has no {{, TODO, TBD, XX, IPv4', hits.length === 0, hits.join('; '));

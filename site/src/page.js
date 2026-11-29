@@ -50,7 +50,7 @@
       var next = rows[i + 1];
       if (next && next[0] - rows[i][0] > GAP && t > rows[i][0] + 60) {
         idx = t - rows[i][0] < next[0] - t ? i : i + 1;
-        put(xOf(t), 'No rows from ' + clock(rows[i][0]) + ' to ' + clock(next[0]) + ' UTC, more than 10 minutes: read as the Mac asleep.');
+        put(xOf(t), 'No log rows from ' + clock(rows[i][0]) + ' to ' + clock(next[0]) + ' UTC, over 10 minutes (sleep inferred).');
         return;
       }
       showRow(next && next[0] - t < t - rows[i][0] ? i + 1 : i);
@@ -70,7 +70,16 @@
       else if (e.key === 'End') i = rows.length - 1;
       else return;
       e.preventDefault();
-      showRow(Math.max(0, Math.min(rows.length - 1, i)));
+      var to = Math.max(0, Math.min(rows.length - 1, i));
+      var from = idx;
+      var gapAt = -1;
+      for (var j = Math.min(from, to); j < Math.max(from, to); j++) {
+        if (rows[j + 1][0] - rows[j][0] > GAP) gapAt = j;
+      }
+      showRow(to);
+      if (gapAt >= 0) {
+        out.textContent = 'No log rows from ' + clock(rows[gapAt][0]) + ' to ' + clock(rows[gapAt + 1][0]) + ' UTC, over 10 minutes (sleep inferred). ' + out.textContent;
+      }
       var px = (xOf(rows[idx][0]) * svg.getBoundingClientRect().width) / d.vb;
       if (px < box.scrollLeft + 24) box.scrollLeft = Math.max(0, px - 48);
       else if (px > box.scrollLeft + box.clientWidth - 24) box.scrollLeft = px - box.clientWidth + 48;

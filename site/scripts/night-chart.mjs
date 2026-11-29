@@ -111,7 +111,7 @@ function chart(o) {
   }
   // asleep lane
   laneTop.push(y);
-  body.push(`<text class="t" x="${L}" y="${y + 15}">Mac asleep (more than 10 minutes between rows)</text>`);
+  body.push(`<text class="t" x="${L}" y="${y + 15}">No log rows over 10 min (sleep inferred)</text>`);
   const sy = y + BT;
   body.push(`<rect class="lane" x="${L}" y="${sy}" width="${r1(W)}" height="${BH}"/>`);
   for (const [a, b] of gapsList) {
@@ -199,7 +199,7 @@ const nightChart = chart({
   ticks: [15, 16, 17, 18, 19, 20].map((h) => T(`2026-10-29T${h}:00:00Z`)),
   pct: { lo: 40, h: 90, ticks: [40, 60, 80, 100] },
   title: 'A night in the log, 29 October 2026, UTC: agents, lid, battery charge and battery temperature, one row a minute',
-  desc: 'Stacked lanes on one time axis from 14:30 to 20:30 UTC. Lid-closed mode was on and an agent worked until 17:27. The lid was closed from 15:09 and the Mac ran on battery. The battery fell from 64% to 55% and the battery temperature stayed under 34 °C, far below the 41 °C hold line. After the last row with an agent running, at 17:27, the next row is almost 17 minutes later; gaps of more than 10 minutes between rows are shaded as the Mac asleep.',
+  desc: 'Stacked lanes on one time axis from 14:30 to 20:30 UTC. Lid-closed mode was on and an agent worked until 17:27. The lid was closed from 15:09 and the Mac ran on battery. The battery fell from 64% to 55% and the battery temperature stayed under 34 °C, far below the 41 °C hold line. After the last row with an agent running, at 17:27, the next row is almost 17 minutes later; gaps of more than 10 minutes between rows are shaded as no log rows (sleep inferred, not recorded).',
 });
 let html = readFileSync(0, 'utf8');
 const fill = (k, v) => { html = html.split(`{{${k}}}`).join(v); };
