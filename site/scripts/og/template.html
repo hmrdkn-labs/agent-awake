@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent Awake social card</title>
+<link rel="stylesheet" href="{{CSS}}">
+<style>
+html,body{margin:0;width:100%;height:100%;background:var(--bg);overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+.card{position:relative;flex:none;width:1200px;height:630px;box-sizing:border-box;padding:36px 52px;display:grid;grid-template-columns:1fr 590px;grid-template-rows:auto auto 1fr;column-gap:44px;background:var(--bg);color:var(--text);overflow:hidden}
+.card-brand{grid-column:1;display:flex;align-items:center;gap:14px;font:800 28px/1 var(--display)}
+.card-brand img{width:48px;height:48px;border-radius:11px}
+.card h1{grid-column:1/3;margin:18px 0 22px;font:800 49px/1.06 var(--display);letter-spacing:-.01em}
+.card h1 span{display:inline}
+.card-r{grid-column:2;grid-row:1;padding-left:0;display:flex;align-items:center;justify-content:flex-start;min-width:0}
+.card-b{grid-column:2;grid-row:3;min-width:0}
+.card-r h2{margin:0;font:600 22px/1.2 var(--sans)}
+.card-chart{background:var(--bg)}
+.card-chart svg.chart{width:100%;height:auto}
+.card-chart .cursor{display:none}
+.card-m{grid-column:1;grid-row:3;min-width:0;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-content:start}
+.card-m table.ag{align-self:start;width:100%;max-width:none;margin:0;font-size:12px;table-layout:fixed}
+.card-m .ag thead th{width:36px;font-size:11px;padding-bottom:3px;vertical-align:bottom;line-height:1.1}
+.card-m .ag thead th:first-child{width:auto}
+.card-m .ag td,.card-m .ag td:last-child{width:36px;padding:0}
+.card-m .ag tbody th[scope=row]{font:600 12.5px/1 var(--sans)}
+.card-m .ag tbody a{min-height:0;height:24px;padding:0;display:flex;align-items:center;pointer-events:none;white-space:nowrap}
+.card-m .ag td .ag-m{width:36px;height:24px}
+.card-m .ag-vh{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-brand"><img src="{{ICON}}" alt=""><span>Agent Awake</span></div>
+  <div class="card-r"><h2>{{CHART_TITLE}}</h2></div>
+  <h1>{{H1}}</h1>
+  <div class="card-m">{{AGENTS}}</div>
+  <div class="card-b card-chart">{{CHART}}</div>
+</div>
+</body>
+</html>

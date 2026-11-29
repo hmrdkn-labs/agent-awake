@@ -9,9 +9,10 @@ The landing page for Agent Awake, at https://agentawake.hamardikan.com/. Plain H
 - `src/index.html`, `src/404.html`: the pages. `{{PLACEHOLDERS}}` in `index.html` are filled at build time.
 - `src/style.css`, `src/page.js`: styles and script (header surface, chart readout, Copy).
 - `src/assets/`: fonts (Bricolage Grotesque 800, Instrument Sans 400 and 600, Latin subset, OFL licences in `fonts/`), AVIF and WebP of the four generated images, and the webp Settings capture and icon cut from `assets/` in the repo root.
-- `src/_headers`, `src/robots.txt`, `src/favicon.svg`, `src/apple-touch-icon.png`, `src/og.png`.
+- `src/_headers`, `src/robots.txt`, `src/favicon.svg`, `src/apple-touch-icon.png`, `src/og.jpg`.
 - `scripts/build.sh`: builds `dist/`.
 - `scripts/agent-graphic.mjs`, `scripts/agent-graphic.json`: the agents signal matrix, drawn at build time into `{{AGENT_GRAPHIC}}`.
+- `scripts/og.mjs`, `scripts/og/template.html`: render `src/og.jpg` (1200×630) and `../assets/screenshots/social-preview.png` (1280×640, for the GitHub social preview; the owner uploads it) from the built page. Run by hand after `npm run build`: `NODE_PATH=~/.cache/agent-awake-pw/node_modules node scripts/og.mjs`. Not called from `build.sh`; commit the new images when the chart or the agent list changes.
 - `scripts/night-chart.mjs`: draws the strain-log chart from `data/*.tsv` (one line in `build.sh` calls it).
 
 ## Build
