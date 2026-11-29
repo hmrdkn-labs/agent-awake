@@ -1,11 +1,18 @@
 import Foundation
+import os
 import Security
 import AgentAwakeCore
 
 // Privileged helper (root LaunchDaemon, registered through SMAppService).
 // Exposes one capability over XPC: a short, renewable "stay awake with lid closed" lease.
 
-func log(_ s: String) { FileHandle.standardError.write(Data("[agentawake-helper] \(s)\n".utf8)) }
+/// Decisions go to the unified log (persisted at .notice, nonblocking, retention managed by macOS):
+/// log show --predicate 'subsystem == "com.hamardikan.agent-awake.helper"'
+let logger = Logger(subsystem: "com.hamardikan.agent-awake.helper", category: "sleep")
+
+func log(_ s: String) {
+    logger.notice("\(s, privacy: .public)")
+}
 
 /// The app bundle this helper ships in (Contents/MacOS/agentawake-helper).
 let helperVersion = Bundle(url: URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent()
@@ -65,6 +72,7 @@ guard let team = ownTeamID() else {
 let requirement = "anchor apple generic and identifier \"\(Identity.appID)\" and certificate leaf[subject.OU] = \"\(team)\""
 
 let guardian = SleepGuard()
+guardian.log = { log($0) }
 guardian.onSleep = { log("lid closed and lid-closed mode off: sleeping now") }
 guardian.recoverFromCrash()
 

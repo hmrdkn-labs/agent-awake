@@ -11,6 +11,14 @@ final class LidSafetyTests: XCTestCase {
                        "the battery is at 45 °C")
     }
 
+    func testMacOSHeatLevelDoesNotBlameTheBattery() {
+        let s = LidSafety()
+        XCTAssertEqual(s.check(strain: Strain(thermal: .elevated, batteryTemp: 38.6), power: battery(90), now: 0),
+                       "macOS reports the Mac is running hot")
+        XCTAssertEqual(s.check(strain: Strain(thermal: .elevated), power: battery(90), now: 30),
+                       "macOS reports the Mac is running hot")
+    }
+
     func testFastDrainEndsLidModeOnlyAfterEnoughSamples() {
         let s = LidSafety()
         // 33% an hour, like the evening this was written for: 100% -> 59% in 75 minutes.

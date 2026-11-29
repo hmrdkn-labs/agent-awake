@@ -110,7 +110,8 @@ public final class LidSafety {
     public func check(strain: Strain, power: PowerState, now: Double) -> String? {
         lock.lock(); defer { lock.unlock() }
         if strain.thermal >= .elevated {
-            return strain.batteryTemp.map { "the battery is at \(Int($0.rounded())) °C" } ?? "the Mac is running hot"
+            if let b = strain.batteryTemp, b >= LiveStrainSensor.batteryHot { return "the battery is at \(Int(b.rounded())) °C" }
+            return "macOS reports the Mac is running hot"
         }
         guard power.onBattery, let p = power.batteryPercent else { samples = []; return nil }
         samples.append((now, p))

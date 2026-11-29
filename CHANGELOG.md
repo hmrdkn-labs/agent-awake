@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- When lid-closed mode lets go with the lid closed, the helper now retries the "sleep now" request every 5
+  seconds for up to a minute, as long as macOS reports that closing the lid should sleep the Mac. Before, a
+  single attempt 2 seconds later could be skipped (possibly because that report was still stale), and the Mac
+  stayed awake in a bag for hours, down to 4% battery. It does not sleep a Mac with an external display, and
+  gives up after the minute if macOS never reports lid sleep as allowed. It also applies when lid-closed
+  mode was already off: on release, lease expiry, the app quitting, or a helper restart (a failed restore after
+  a crash is now retried too).
+- The heat notice no longer says "the battery is at N °C" when macOS's own heat level triggered it.
+- The helper logs each of these decisions to the system log (subsystem `com.hamardikan.agent-awake.helper`).
+
 ## 0.1.4 (2026-10-16)
 
 - The app updates itself: it checks GitHub for new versions in the background and installs them in place

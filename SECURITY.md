@@ -22,7 +22,7 @@ not in public issues. Expect a first answer within a few days.
   ends (for example the app quits or crashes), the battery is at 10% or lower on battery power, or the thermal state is serious or
   critical. It also refuses `acquire` in the last two cases. A marker file
   (`/var/db/com.hamardikan.agent-awake.sleep-disabled`) lets a restarted helper undo a setting a crash
-  left on.
+  left on. It logs its sleep decisions to the system log (show with: `log show --predicate 'subsystem == "com.hamardikan.agent-awake.helper"'`); macOS manages retention and nothing personal is logged.
   The 41 °C and 20%-an-hour rules are checks in the app, not in the helper. The helper itself
   checks only the thermal state and the 10% battery level.
 - Hooks Connect adds to agents run `~/.agent-awake/bin/agentawake hook <agent> <event>` and always exit 0.
