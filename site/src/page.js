@@ -7,32 +7,6 @@
   }
 })();
 
-// The lid-closed run: the rule list lights its mark on the chart.
-(function () {
-  var strip = document.getElementById('strip');
-  if (!strip) return;
-
-  var radios = strip.querySelectorAll('input[name="rule"]');
-  var labels = strip.querySelectorAll('.rules label');
-  var pinned = null;
-  var hint = document.getElementById('rules-hint');
-  if (hint) hint.hidden = false;
-
-  function show(rule) {
-    if (rule) strip.setAttribute('data-active', rule);
-    else strip.removeAttribute('data-active');
-  }
-
-  Array.prototype.forEach.call(radios, function (r) {
-    r.addEventListener('change', function () { pinned = r.checked && r.value ? r.value : null; show(pinned); });
-  });
-  Array.prototype.forEach.call(labels, function (l) {
-    var rule = l.querySelector('input').value;
-    l.addEventListener('mouseenter', function () { show(rule || null); });
-    l.addEventListener('mouseleave', function () { show(pinned); });
-  });
-})();
-
 // Strain-log charts: pointer or arrow keys read one minute of the log into a polite live readout. No motion.
 (function () {
   var GAP = 600;
@@ -76,7 +50,7 @@
       var next = rows[i + 1];
       if (next && next[0] - rows[i][0] > GAP && t > rows[i][0] + 60) {
         idx = t - rows[i][0] < next[0] - t ? i : i + 1;
-        put(xOf(t), 'No rows from ' + clock(rows[i][0]) + ' to ' + clock(next[0]) + ' UTC, more than 10 minutes: the Mac was asleep.');
+        put(xOf(t), 'No rows from ' + clock(rows[i][0]) + ' to ' + clock(next[0]) + ' UTC, more than 10 minutes: read as the Mac asleep.');
         return;
       }
       showRow(next && next[0] - t < t - rows[i][0] ? i + 1 : i);
@@ -104,7 +78,6 @@
   }
 
   scrub('night');
-  scrub('lid');
 })();
 
 // Copy button for the Homebrew command. The command stays selectable without this script.

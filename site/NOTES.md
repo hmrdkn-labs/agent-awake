@@ -25,25 +25,24 @@ full-bleed hero type, two font families, a palette from the subject, custom imag
   and `--dawn-muted #3f5664`. Amber is never text on dawn (1.62:1). No gradients in CSS; light lives in the images.
 - **Images:** four generated paintings (gouache style, shared style line), one per place; real captures stay real.
 
-## Signature object: the strain-log charts (v2, 2026-11-29)
+## Signature object: "A night in the log" (v2, 2026-11-29)
 
-Two charts drawn at build time from real minute data, replacing the two-point bag chart. Source: the app's own
+One chart drawn at build time from real minute data, replacing the two-point bag chart. Source: the app's own
 `~/.agent-awake/strain.log` and `.1` (40,537 rows on 2026-11-29, 2026-10-16 → 2026-11-29; one row a minute; 12 columns;
-no paths or project names; every column is a number, a level or true/false). Trimmed copies are committed:
-`site/data/strain-night.tsv` (29 Oct 14:32–20:23 UTC, 187 rows) and `site/data/strain-lid-run.tsv`
-(22 Oct 12:42–14:44 UTC, 113 rows). Rows are byte-identical to the log; headers say file, row range, date.
-`site/scripts/night-chart.mjs` reads only those files (never `~/.agent-awake`) and is called from one line in
-`build.sh`, filling `{{NIGHT_CHART}}`, `{{LID_CHART}}`, `{{LID_TABLE}}`.
+no paths or project names; every column is a number, a level or true/false). A trimmed copy is committed:
+`site/data/strain-night.tsv` (29 Oct 14:32–20:23 UTC, 187 rows). Rows are byte-identical to the log; the header says file, row range, date.
+`site/scripts/night-chart.mjs` reads only that file (never `~/.agent-awake`) and is called from one line in
+`build.sh`, filling `{{NIGHT_CHART}}`.
 
 - **A night in the log** (29 Oct, 14:30–20:30 UTC, drawn 1000 wide): stacked lanes on one axis, agent running (count above zero, never the count),
   lid-closed mode, heat hold, lid closed, on battery, Mac asleep (gaps over 10 minutes, shaded across every lane),
   battery %, battery °C with 41 and 44 °C lines. Gaps are gaps: lines break, nothing is interpolated.
-- **101 minutes with the lid closed** (22 Oct, 12:40–14:50 UTC, drawn 760 wide): same lanes, battery % 0–100 with the 10% floor and a
-  20% an hour line from the charge at the start of the hold, battery °C with 41 and 44 °C lines. Readings table beside it
-  (generated), then the four stop rules as a radio group: floor, heat and drain light their marks; the serious-state rule has
-  no mark and says why (claim 61). Without JS the radios are hidden and the rules read as a plain list.
-- Lines are simplified (Ramer–Douglas–Peucker, 0.35 px) so both SVGs plus their data blocks stay about 22 KB. A JSON data block
-  next to each chart feeds the scrub readout; it is not executed, so CSP is unchanged.
+- Lid-closed run held back pending the fix in docs/briefs/lid-2026-10-22.md (owner decision 2026-11-29). The 22 Oct run
+  (101 minutes, 89% → 65%, peak 42.9 °C) stays out of the page: the Mac stayed awake after lid-closed mode let go. Its chart,
+  readings table, JSON block and fixture (`strain-lid-run.tsv`) were deleted from the build; it can be recovered from
+  commit b2c44a2 on this branch (the generator then drew both charts). The stop rules are a plain list under the chart.
+- Lines are simplified (Ramer–Douglas–Peucker, 0.35 px) so the SVG plus its data block stays about 9 KB. A JSON data block
+  next to the chart feeds the scrub readout; it is not executed, so CSP is unchanged.
 - Interaction: pointer, or the chart's focus plus Left/Right/PageUp/PageDown/Home/End, moves a cursor and writes that minute
   into an `aria-live="polite"` readout. No animation at all, so reduced motion needs nothing. At narrow widths the
   chart scrolls sideways inside its own box with a visible hint; the page never overflows.
@@ -73,7 +72,7 @@ next row 03:01); 6 Nov 04:33–10:20 UTC (348 min, 59% → 100%, next row 10:55)
 1. Skip link, borderless header (icon, wordmark, links Agents, In a bag, FAQ, Install, GitHub). Hero (image 1): h1, lede (claims 1, 2, 6, 29), one button, trust line with the brew command (claims 19, 21, 30).
 2. Awake only while they work (claims 1, 3, 4).
 3. Works with the agents you use: agent list with signals, the real Settings capture, hooks (claims 5–9, 26–27).
-4. Sleep safeguards with the lid closed: claims 13–16, image 2 band, "A night in the log" and "101 minutes with the lid closed" (claims 12, 50–65), readings, four stop rules (claims 14, 61).
+4. Sleep safeguards with the lid closed: claims 13–16, image 2 band, "A night in the log" (claims 12, 50–56, 63–65), four stop rules as a plain list (claim 14).
 5. Pings only when you are away: image 3 (claims 2, 17, 18).
 6. Questions (FAQ, native details): claims 31–36.
 7. Install: download button, brew command with Copy, signing line, cask line, status (claims 19–25).
@@ -98,11 +97,11 @@ source width) and 1024; the tool does not make 2400.
 ## Revisions after review round 1
 
 - M1: body prose is one size (1.125rem). 0.9375rem only for captions, citations, the cask and status lines, table cells and chart labels.
-- M2: stop rules are a native radio group, not toggle buttons.
+- M2: stop rules were a radio group; now a plain list (the chart they lit is gone, round 2).
 - M3: superseded by the night-chart v2: the serious state has no mark (the log has no separate column for it, claim 61).
 - M4: heading "Sleep safeguards with the lid closed". No unqualified safety claim.
 - S1: agents are grouped by signal set (start, finish and need you; start and finish), every name kept, no count.
-- S2, S3: removed with the two-point chart (narrow labels, chord animation). `verify.mjs` still screenshots `#strip` (now the lid-closed run) as `strip-desktop.png`, `strip-mobile.png`.
+- S2, S3: removed with the two-point chart (narrow labels, chord animation). `verify.mjs` screenshots `.trip` as `strip-desktop.png`, `strip-mobile.png`.
 - N1: "when the battery temperature exceeds 41 °C". N2: footer says "Built", not "Maintained".
 
 ## Real vs missing
@@ -141,10 +140,10 @@ source width) and 1024; the tool does not make 2400.
 | 25 | The Homebrew cask and the latest release are both the printed version, checked on the build date. | `gh` at build time; `build.sh` fails when they differ | OK (snapshot) |
 | 26 | The one time hooks wait: the Mac is hot or almost out of memory; the agent pauses before its next tool call, up to ten minutes per call, then goes on. | README.md 140, 142, 152–156; `HookGate.swift` `budget = 600` | OK, checked in code |
 | 27 | Antigravity, Cursor, Windsurf and Amp are not held. | README.md 154–156 | OK |
-| 28 | Citations link to GitHub blob URLs. The CHANGELOG.md L26–L27 link is pinned at 5df817d34c8b21b3b2fa51d54ec374c6bf40c268. The agents "Names" and "Signals" links are pinned at 2d05d45d919c4528b7ba4d8a312ed63174e80258: AgentCatalog.swift L48–L107 (the `AgentSpec(id:` entries), README.md L72–L101 (the "Supported agents" section through the "Without any setup" paragraph). | Lines read at those commits | OK |
+| 28 | Citations link to GitHub blob URLs. The agents "Names" and "Signals" links are pinned at 2d05d45d919c4528b7ba4d8a312ed63174e80258: AgentCatalog.swift L48–L107 (the `AgentSpec(id:` entries), README.md L72–L101 (the "Supported agents" section through the "Without any setup" paragraph). (The CHANGELOG.md L26–L27 link went with the old chart.) | Lines read at those commits | OK |
 | 29 | Hero lede: a menu bar app for macOS; agents report start, finish and "needs you" through their own hooks; the Mac stays awake only while they work; the phone is pinged when you are away. | README.md 12–13 (lede), 34–40 (hooks; awake only while work runs; pings while away), 68–70 (menu bar app); claims 1, 2, 6 | OK |
 | 30 | Hero trust line: signed with Developer ID and notarised by Apple · macOS 13 or later · the brew command. | README.md 60–64; same as claims 19 and 21 | OK |
-| 31 | FAQ battery: awake only while an agent works; the screen still turns off and locks to save battery; lid-closed mode gives sleep back at 10% battery or lower while on battery power, on a serious thermal state, above battery 41 °C or on drain above 20% an hour (the chart's four rules, claim 14); one recorded closed-lid run on battery used 24% of the battery in 101 minutes (claim 62). | README.md 36–37, 170–173; `SECURITY.md` 20–27; claims 14, 60, 62 | OK |
+| 31 | FAQ battery: awake only while an agent works; the screen still turns off and locks to save battery; lid-closed mode gives sleep back at 10% battery or lower while on battery power, on a serious thermal state, above battery 41 °C or on drain above 20% an hour (the four stop rules, claim 14); one recorded trip in a bag with version 0.1.2, 75 minutes, 100% → 59%, macOS thermal level nominal throughout (claim 62, no link). | README.md 36–37, 170–173; `SECURITY.md` 20–27; CHANGELOG.md 26–27; claims 14, 62 | OK |
 | 32 | FAQ lid closed: yes with lid-closed mode, off by default, helper approved once in System Settings → Login Items, runs only while work runs; heat is the real risk in a closed bag, prefer AC power; when it gives up with the lid closed and macOS would normally sleep, the Mac sleeps. | README.md 49–51, 163–178 | OK |
 | 33 | FAQ agents: Claude Code, Codex, Cursor and the others listed on the page; anything else reports through `agentawake`, for example `agentawake run build -- make all`. | README.md 103–109 (the `run` example at 106); claim 5 | OK |
 | 34 | FAQ helper: macOS only lets a closed-lid Mac stay awake with root; root only to switch `pmset disablesleep` and, in one case, `pmset sleepnow`; accepts connections only from clients signed with the app's bundle ID and its own Team ID; each acquire request grants a lease of at most 120 seconds, renewed by the app every 30 seconds while work runs; `disablesleep` goes off when the lease runs out, the app quits or crashes, the battery is at 10% or lower while on battery power, or the thermal state is serious. Links SECURITY.md pinned at 7c5570fbb5a53cf3379f109c7b245089ca0a2eeb (corrected version on local main). **That commit is not pushed yet, so the link 404s until it is (owner's call; the pin stays).** | `SECURITY.md` 14–27 at 7c5570f; README.md 163–173; `Sources/AgentAwakeCore/LidGuard.swift` 7 (`renewEvery = 30`) | OK |
@@ -160,18 +159,18 @@ source width) and 1024; the tool does not make 2400.
 | 51 | An agent worked until 17:27 with lid-closed mode on. | Same file: last row with `agents` > 0 is 17:27:06Z; `lid_mode` is true on every row from 15:07:06Z to 17:27:06Z | OK |
 | 52 | The battery went from 64% to 55%. | Same file: `battery_pct` 64 at 15:09:06Z (first lid-closed row), 55 at 17:27:06Z | OK |
 | 53 | The battery temperature never passed 33.3 °C (from 15:09 to 17:27). | Same file: max `battery_c` over rows 15:09:06Z–17:27:06Z is 33.3 (the whole fixture peaks at 33.7 at 15:07, before the lid closed) | OK |
-| 54 | The next row in the log comes almost 17 minutes later. | Same file: 17:27:06Z → 17:43:56Z = 16 min 50 s | OK |
+| 54 | The last row with an agent running is 17:27 and the next row, at 17:43, shows none; the log has no rows between them (almost 17 minutes later). | Same file: 17:27:06Z `agents` 1 → 17:43:56Z `agents` 0 = 16 min 50 s | OK (states what the rows show; the sleep is not claimed as recorded) |
 | 55 | Night caption: each lane is one column of the app's own strain log, one row a minute while the Mac is awake; times UTC, the Mac's clock UTC+7; agent lane = agent count above zero; lid-closed mode, heat hold, lid closed, on battery are the on/off columns; charge is `battery_pct`, temperature `battery_c`; shaded gaps (more than 10 minutes between rows) are read as the Mac asleep and the log does not say so; nothing filled in. | `Sources/AgentAwakeCore/StrainLog.swift` (header, `append`, "One line a minute"); `Sources/AgentAwakeApp/AgentAwakeApp.swift` 119–128 (`holding` = strain guard holding agents, `lidMode` = `lid.isHeld`, agents = sessions); `date` on the Mac prints WIB (UTC+7); the generator draws a gap wherever consecutive rows are more than 600 s apart and no point is interpolated | OK. "Asleep" is an inference from gaps, as the caption says; no `pmset -g log` check was made |
-| 56 | Machine and build on both captions: MacBook Pro M4 Pro; Agent Awake 0.1.3 or 0.1.4. | `sysctl hw.model` Mac16,8, `machdep.cpu.brand_string` Apple M4 Pro, `system_profiler` Model Name MacBook Pro, Chip Apple M4 Pro (2026-11-29). Version: see "Version evidence" under Signature object | OK for the machine; version is a bound, not a proof |
-| 57 | Lid run lead: lid closed and on battery from 12:48 UTC on 22 October; heat hold on 12:52 to 14:33, 101 of those minutes with the lid closed; battery 89% to 65%; battery temperature passed the 41 °C hold line and stayed under the 44 °C pause line. | `site/data/strain-lid-run.tsv`: `lid_closed` and `on_battery` first true together at 12:48:30Z; `holding` true 12:52:30Z–14:33:30Z (102 rows), 101 with `lid_closed` true; `battery_pct` 89 at 12:52, 65 at 14:32; `battery_c` 41.1 at 12:59, max 42.9 | OK |
-| 58 | Lid-run caption: every minute of the run plus ten minutes each side (rows 12:42:30Z–14:44:08Z); lanes are the log's columns; the 10% floor and the 41 and 44 °C lines are the stop rules; the 20% an hour line starts at the charge when the hold began (89%); gaps shaded; nothing filled in. | Fixture header comment lines; README.md 49–51, 140–142, 170–173; claims 12, 14; `night-chart.mjs` (`line` in the lid chart) | OK |
-| 59 | Readings table (generated from the fixture): heat hold begins 12:52, 89%, 38.6 °C; battery passes 41 °C at 12:59, 86%, 41.1 °C; peak 42.9 °C first reached 13:19, 82%; last row with the lid closed and the hold on 14:32, 65%, 42.9 °C. | `strain-lid-run.tsv`; `night-chart.mjs` builds the table from the same rows | OK |
-| 60 | 89% − 65% = 24% of the battery over 101 minutes; 24 ÷ 101 × 60 = 14.3% an hour on average. | Derived from claim 57 (first hold row 12:52 to last lid-closed hold row 14:32, 101 rows; 14.26 rounds to 14.3) | OK |
-| 61 | Stop-rule list: the four rules as in claim 14; the drain rule adds "This run averaged 14.3% an hour" (claim 60); the serious-state rule adds that the log does not record that level on its own, so the chart has no mark for it. | Claim 14; `StrainSensor.read()` merges macOS pressure and battery temperature into one `thermal` column, and the log has no separate macOS-level column | OK |
-| 62 | FAQ battery: in one recorded run with the lid closed on battery, 101 minutes used 24% of the battery (replaces the old 75-minute trip sentence, claim 31). | Claim 60 | OK |
-| 63 | Both charts' scrub readout wording: "Agent running", "Lid-closed mode on/off", "Heat hold on/off", "Lid closed/open", "On battery power/mains power"; "No rows from A to B UTC, more than 10 minutes: the Mac was asleep." | `page.js` scrub block; same inference as claim 55 | OK (an inference, worded as a fact in the readout: open question) |
+| 56 | Machine and build on the caption: MacBook Pro M4 Pro; Agent Awake 0.1.3 or 0.1.4. | `sysctl hw.model` Mac16,8, `machdep.cpu.brand_string` Apple M4 Pro, `system_profiler` Model Name MacBook Pro, Chip Apple M4 Pro (2026-11-29). Version: see "Version evidence" under Signature object | OK for the machine; version is a bound, not a proof |
+| 57 | REMOVED 2026-11-29 (round 2): lid-run lead, 22 Oct. Held back pending the fix in docs/briefs/lid-2026-10-22.md. | — | REMOVED |
+| 58 | REMOVED 2026-11-29: lid-run caption. | — | REMOVED |
+| 59 | REMOVED 2026-11-29: lid-run readings table. | — | REMOVED |
+| 60 | REMOVED 2026-11-29: 24% over 101 minutes, 14.3% an hour. | — | REMOVED |
+| 61 | Stop-rule list (plain list): the four rules as in claim 14. | Claim 14 | OK |
+| 62 | FAQ battery: on one recorded trip in a bag with version 0.1.2, 75 minutes, the battery fell from 100% to 59% while macOS's thermal level stayed nominal (back from the old claim 10, no chart link; the "(41% of the battery)" and 32.8% an hour are not claimed). | CHANGELOG.md 26–27 (0.1.2, 2026-10-13: "stayed 'nominal' through a 75-minute trip in a bag while the battery fell from 100% to 59%") | OK (author's record) |
+| 63 | Scrub readout wording: "Agent running", "Lid-closed mode on/off", "Heat hold on/off", "Lid closed/open", "On battery power/mains power"; "No rows from A to B UTC, more than 10 minutes: read as the Mac asleep." | `page.js` scrub block; same inference as claim 55 | OK (worded as an inference) |
 | 64 | Hint "Scroll the chart sideways to see all of it." (shown only when the chart is wider than its column) and the live-region prompt "Move over the chart, or focus it and press the arrow keys, to read one minute of the log." | `style.css` round2 block (`.hint` media queries); `page.js` | OK (interface text) |
-| 65 | Chart titles and descriptions (`<title>`, `<desc>`) and lane names: facts as in claims 50–57; lane "Heat hold on (agents wait)" = `holding`; "Mac asleep (more than 10 minutes between rows)". | Fixtures; `night-chart.mjs`; README.md 140–142 (hold = agents wait) | OK |
+| 65 | Chart title and description (`<title>`, `<desc>`) and lane names: facts as in claims 50–56; lane "Heat hold on (agents wait)" = `holding`; "Mac asleep (more than 10 minutes between rows)". | Fixture; `night-chart.mjs`; README.md 140–142 (hold = agents wait) | OK |
 | 70 | Pings section: the six channel names are links to ntfy.sh, github.com/Finb/Bark, pushover.net, telegram.org, discord.com, slack.com (all 200 on 2026-11-29, `curl -L`); ntfy, Telegram and Discord carry a monochrome mark, Bark, Pushover and Slack are text only. | Claim 17; "Third-party marks" below | OK |
 | 71 | Caption: the list shows the wording of the pings with `shop` as an example folder. | README.md 127 (`"Claude Code · shop is done"`) | OK |
 | 72 | Ping title is "<agent> · <folder>" in the default (no task titles) setting. | `HookAdapter.swift` 198–204 (`label`), 20 `Config.swift` `taskTitles` | OK |

@@ -122,7 +122,7 @@ done
 # 4. pages
 for page in index.html 404.html; do
   html="$(rewrite "$SRC/$page")"
-  html="$(printf '%s\n' "$html" | node "$ROOT/scripts/night-chart.mjs")" # fills {{NIGHT_CHART}}, {{LID_CHART}}, {{LID_TABLE}} from data/*.tsv
+  html="$(printf '%s\n' "$html" | node "$ROOT/scripts/night-chart.mjs")" # fills {{NIGHT_CHART}} from data/*.tsv
   # no release read: drop the property rather than print a placeholder value
   if [ -z "$ver" ]; then html="$(printf '%s\n' "$html" | grep -v '{{VERSION}}')"; fi
   for k in $PLACEHOLDERS; do

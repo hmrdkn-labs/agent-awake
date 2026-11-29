@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Draws the two strain-log charts of the landing page as inline SVG at build time.
+// Draws the strain-log chart of the landing page ("A night in the log") as inline SVG at build time.
 // Usage: node night-chart.mjs < index.html > filled.html  (data dir: ../data, or argv[2])
-// Fills {{NIGHT_CHART}}, {{LID_CHART}} and {{LID_TABLE}}. Reads only the committed fixtures
-// site/data/strain-night.tsv and site/data/strain-lid-run.tsv, never ~/.agent-awake.
+// Fills {{NIGHT_CHART}}. Reads only the committed fixture
+// site/data/strain-night.tsv, never ~/.agent-awake.
 // A gap of more than 10 minutes between rows is drawn as a gap (the Mac was asleep); nothing is interpolated.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -121,7 +121,7 @@ function chart(o) {
 
   const plotTop = 4;
   // data lanes
-  function dataLane(title, key, lo, hi, h, tickVals, marks, line) {
+  function dataLane(title, key, lo, hi, h, tickVals, marks) {
     const top = y;
     body.push(`<text class="t" x="${L}" y="${top + 15}">${esc(title)}</text>`);
     const py = top + BT + 4, ph = h;
@@ -135,10 +135,9 @@ function chart(o) {
     body.push(`<g class="t mute">${tickVals.map((v) => `<text x="${L - 6}" y="${r1(yy(v) + 5)}" text-anchor="end">${v}</text>`).join('')}</g>`);
     for (const m of marks) {
       const my = r1(yy(m.v));
-      body.push(`<g${m.mark ? ` data-mark="${m.mark}"` : ''}><line class="mk ink" x1="${L}" y1="${my}" x2="${r1(L + W)}" y2="${my}"/>` +
+      body.push(`<g><line class="mk ink" x1="${L}" y1="${my}" x2="${r1(L + W)}" y2="${my}"/>` +
         `<text class="t lb" x="${r1(L + W + 8)}" y="${r1(yy(m.v) + (m.dy ?? 5))}">${esc(m.label)}</text></g>`);
     }
-    if (line) body.push(line(yy));
     const segs = segments(rows).map((s) => {
       const pts = simplify(s.map((r) => [x(r.t), yy(r[key])]), 0.35);
       return pts;
@@ -155,7 +154,7 @@ function chart(o) {
     return [py, py + ph];
   }
 
-  const pctLane = dataLane('Battery charge, %', 'pct', o.pct.lo, 100, o.pct.h, o.pct.ticks, o.pct.marks || [], o.pct.line);
+  const pctLane = dataLane('Battery charge, %', 'pct', o.pct.lo, 100, o.pct.h, o.pct.ticks, []);
   const bcLane = dataLane('Battery temperature, °C', 'bc', 20, 46, 110, [20, 30, 40],
     [{ v: 41, mark: 'heat', label: '41 °C hold', dy: 17 }, { v: 44, label: '44 °C pause', dy: -2 }]);
 
@@ -188,12 +187,11 @@ function chart(o) {
 }
 
 function figure(id, c) {
-  return `<div class="chart-scroll" tabindex="0" role="region" aria-label="Chart, scrollable: ${id === 'night' ? 'one night' : 'the lid-closed run'}. Arrow keys move through the minutes." data-scrub="${id}">${c.svg}</div>` +
+  return `<div class="chart-scroll" tabindex="0" role="region" aria-label="Chart, scrollable: one night. Arrow keys move through the minutes." data-scrub="${id}">${c.svg}</div>` +
     `<script type="application/json" id="${id}-data">${c.data}</script>`;
 }
 
 const night = load('strain-night.tsv');
-const lid = load('strain-lid-run.tsv');
 const T = (s) => Date.parse(s) / 1000;
 
 const nightChart = chart({
@@ -203,60 +201,7 @@ const nightChart = chart({
   title: 'A night in the log, 29 October 2026, UTC: agents, lid, battery charge and battery temperature, one row a minute',
   desc: 'Stacked lanes on one time axis from 14:30 to 20:30 UTC. Lid-closed mode was on and an agent worked until 17:27. The lid was closed from 15:09 and the Mac ran on battery. The battery fell from 64% to 55% and the battery temperature stayed under 34 °C, far below the 41 °C hold line. After the last row with an agent running, at 17:27, the next row is almost 17 minutes later; gaps of more than 10 minutes between rows are shaded as the Mac asleep.',
 });
-const lidChart = chart({
-  id: 'lid', rows: lid, t0: T('2026-10-22T12:40:00Z'), t1: T('2026-10-22T14:50:00Z'), width: 760, right: 96,
-  ticks: ['12:40', '13:00', '13:20', '13:40', '14:00', '14:20', '14:40'].map((h) => T(`2026-10-22T${h}:00Z`)),
-  pct: { lo: 0, h: 100, ticks: [0, 50, 100],
-    marks: [{ v: 10, mark: 'floor', label: '10% floor' }],
-    line: (yy) => {
-      // 20% an hour, from the charge at the first row of the heat hold, as a reference line
-      const start = lid.find((r) => r.hold);
-      const a = start.t, b = t1x(lid);
-      const v0 = start.pct, v1 = v0 - 20 * ((b - a) / 3600);
-      const xs = (t) => 44 + ((t - T('2026-10-22T12:40:00Z')) / (T('2026-10-22T14:50:00Z') - T('2026-10-22T12:40:00Z'))) * (760 - 44 - 96);
-      return `<g data-mark="drain"><line class="mk ink dash" x1="${r1(xs(a))}" y1="${r1(yy(v0))}" x2="${r1(xs(b))}" y2="${r1(yy(v1))}"/>` +
-        `<text class="t lb" x="${r1(44 + 760 - 44 - 96 + 8)}" y="${r1(yy(v1) + 5)}">20% an hour</text></g>`;
-    } },
-  title: 'The 101-minute lid-closed run on battery, 22 October 2026, UTC: heat hold, lid, battery charge and battery temperature, one row a minute',
-  desc: 'Stacked lanes on one time axis from 12:40 to 14:50 UTC. The lid was closed and the Mac ran on battery from 12:48. The heat hold was on from 12:52 to 14:33. The battery fell from 89% to 65%, slower than the 20% an hour line. Battery temperature rose from 38 °C past the 41 °C hold line at 12:59 to 42.9 °C, below the 44 °C pause line. After 14:33 there are no rows for 11 minutes: the Mac asleep.',
-});
-function t1x(rows) { return rows[rows.length - 1].t; }
-
-// facts for the readings table and the captions
-const ix = (f) => lid.findIndex(f);
-const holdStart = lid[ix((r) => r.hold)];
-const first41 = lid[ix((r) => r.bc >= 41)];
-const peak = Math.max(...lid.map((r) => r.bc));
-const peakAt = lid[ix((r) => r.bc === peak)];
-const lastHoldLid = [...lid].reverse().find((r) => r.hold && r.lid);
-const lastHold = [...lid].reverse().find((r) => r.hold);
-const holdRows = lid.filter((r) => r.hold && r.lid);
-const nextAfter = lid[lid.indexOf(lastHold) + 1];
-const facts = {
-  holdRows: holdRows.length, holdStart: [hhmm(holdStart.t), holdStart.pct, holdStart.bc], first41: [hhmm(first41.t), first41.pct, first41.bc],
-  peak: [peak, hhmm(peakAt.t)], lastLid: [hhmm(lastHoldLid.t), lastHoldLid.pct, lastHoldLid.bc], lastHold: hhmm(lastHold.t),
-  next: nextAfter && hhmm(nextAfter.t), gapMin: nextAfter && Math.round((nextAfter.t - lastHold.t) / 60),
-  drainPerHour: ((holdStart.pct - lastHoldLid.pct) / ((lastHoldLid.t - holdStart.t + 60) / 3600)),
-  agentOff: hhmm(lid.find((r, i) => i && lid[i - 1].agent && !r.agent).t),
-  night: night.length, lidRows: lid.length,
-};
-if (process.env.FACTS) { console.error(JSON.stringify(facts, null, 1)); console.error(JSON.stringify([nightChart.facts.gaps.map((g) => g.map(hhmm)), lidChart.facts.gaps.map((g) => g.map(hhmm))])); }
-
-const row = (what, r) => `<tr><th scope="row">${what}</th><td>${hhmm(r.t)}</td><td>${r.pct}%</td><td>${r1(r.bc)}&nbsp;°C</td></tr>`;
-const table = `<table class="readings">
-          <caption>Readings from the lid-closed run (minutes of the log, UTC)</caption>
-          <thead><tr><th scope="col">Moment</th><th scope="col">Time</th><th scope="col">Battery</th><th scope="col">Battery temperature</th></tr></thead>
-          <tbody>
-            ${row('Heat hold begins', holdStart)}
-            ${row('Battery passes 41&nbsp;°C', first41)}
-            ${row('Peak, first reached', peakAt)}
-            ${row('Last row with the lid closed and the hold on', lastHoldLid)}
-          </tbody>
-        </table>`;
-
 let html = readFileSync(0, 'utf8');
 const fill = (k, v) => { html = html.split(`{{${k}}}`).join(v); };
 fill('NIGHT_CHART', figure('night', nightChart));
-fill('LID_CHART', figure('lid', lidChart));
-fill('LID_TABLE', table);
 process.stdout.write(html);

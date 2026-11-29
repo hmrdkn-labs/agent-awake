@@ -317,14 +317,6 @@ async function shots(browser) {
         if (i > 0) {
           await page.evaluate((v) => window.scrollTo(0, v), at);
           await settle(page, 600);
-          // the bag-trip chart draws once (about 2.5 s) when it is half in view: let it finish before the shot
-          const inView = await page.evaluate(() => {
-            const el = document.querySelector('#strip .strip-fig');
-            if (!el) return false;
-            const r = el.getBoundingClientRect();
-            return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5 || (r.top >= 0 && r.bottom <= innerHeight);
-          });
-          if (inView) await page.waitForTimeout(2800);
         }
         else await settle(page, 0);
         const f = `desktop-${String(i).padStart(2, '0')}.png`;
@@ -355,9 +347,9 @@ async function shots(browser) {
       const page = await loadPage(ctx);
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => { document.getElementById('top').style.visibility = 'hidden'; }); // the fixed header would sit over an element shot
-      await page.locator('#strip').scrollIntoViewIfNeeded();
+      await page.locator('.trip').scrollIntoViewIfNeeded();
       await page.waitForTimeout(600);
-      await page.locator('#strip').screenshot({ path: join(OUT, file) });
+      await page.locator('.trip').screenshot({ path: join(OUT, file) });
     } catch (e) { record(`screenshot ${file}`, false, e.message); } finally { await ctx.close(); }
   }
   // 1440 opening with reduced motion and with JS off
