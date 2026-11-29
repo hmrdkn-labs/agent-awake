@@ -141,170 +141,26 @@
     <picture><source type="image/avif" srcset="/assets/img/bag-768.avif 768w, /assets/img/bag-1536.avif 1536w" sizes="100vw"><img src="/assets/img/bag-1536.webp" srcset="/assets/img/bag-768.webp 768w, /assets/img/bag-1536.webp 1536w" sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustration: a closed laptop in a canvas messenger bag on a night train seat, lit by one amber reading lamp, with streaks of passing lights in the window."></picture>
   </figure>
   <div class="wrap trip">
+    <figure class="night-fig" id="night">
+      <h3 class="trip-h">A night in the log</h3>
+      <p class="prose">From 15:09 UTC on 29 October the lid was closed and the Mac ran on battery. An agent worked until 17:27 with lid-closed mode on. The battery went from 64% to 55%, and the battery temperature never passed 33.3&nbsp;°C. The next row in the log comes almost 17&nbsp;minutes later.</p>
+      {{NIGHT_CHART}}
+      <p class="hint hint-night">Scroll the chart sideways to see all of it.</p>
+      <p class="readout" id="night-readout" aria-live="polite" hidden>Move over the chart, or focus it and press the arrow keys, to read one minute of the log.</p>
+      <figcaption class="cap">Each lane is one column of the app’s own strain log, one row a minute while the Mac is awake, 29 October 2026 (times in UTC; the Mac’s clock is UTC+7). The agent lane is on when the log’s agent count is above zero. Lid-closed mode, heat hold, lid closed and on battery power are the log’s on/off columns. Charge is <code>battery_pct</code> and temperature is <code>battery_c</code>. Shaded gaps are more than 10&nbsp;minutes between rows, which this page reads as the Mac asleep; the log does not say so itself. Nothing is filled in between rows. MacBook Pro M4 Pro, Agent Awake 0.1.3 or 0.1.4. Data: <code>site/data/strain-night.tsv</code> in the site source.</figcaption>
+    </figure>
     <div class="strip" id="strip">
-      <figure class="strip-fig">
-        <h3 class="trip-h">One trip in a bag</h3>
-        <p class="prose">Version 0.1.2, 75&nbsp;minutes in a bag. The battery went from 100% to 59%. macOS’s own heat level stayed nominal the whole time.</p>
-          <svg class="chart chart-wide" viewBox="0 0 700 412" role="img" aria-labelledby="tw-title tw-desc">
-            <title id="tw-title">Bag trip, version 0.1.2: battery 100% to 59% in 75 minutes</title>
-            <desc id="tw-desc">A strip chart. Two battery readings, 100% at minute 0 and 59% at minute 75, are joined by a dashed line. Nothing in between was recorded. macOS’s thermal level was nominal for the whole trip. Marks show the 10% floor, the serious thermal state, the 41 °C battery limit and the drain slope of 20% an hour.</desc>
-            <defs>
-              <mask id="mw" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="388">
-                <path class="draw" d="M60 64 L480 162.4" pathLength="1" fill="none" stroke="#fff" stroke-width="10"/>
-              </mask>
-            </defs>
-            <text class="t" x="12" y="24">Agent Awake 0.1.2 · bag trip</text>
-            <text class="t red" x="480" y="24" text-anchor="end">battery %</text>
-
-            <g class="grid">
-              <line x1="60" y1="64" x2="480" y2="64"/><line x1="60" y1="124" x2="480" y2="124"/><line x1="60" y1="184" x2="480" y2="184"/><line x1="60" y1="244" x2="480" y2="244"/>
-              <line x1="144" y1="64" x2="144" y2="304"/><line x1="228" y1="64" x2="228" y2="304"/><line x1="312" y1="64" x2="312" y2="304"/><line x1="396" y1="64" x2="396" y2="304"/><line x1="480" y1="64" x2="480" y2="304"/>
-            </g>
-            <g class="axis">
-              <line x1="60" y1="64" x2="60" y2="304"/><line x1="60" y1="304" x2="480" y2="304"/>
-              <path d="M60 304v6M88 304v3M116 304v3M144 304v6M172 304v3M200 304v3M228 304v6M256 304v3M284 304v3M312 304v6M340 304v3M368 304v3M396 304v6M424 304v3M452 304v3M480 304v6"/>
-            </g>
-            <g class="t mute">
-              <text x="52" y="309" text-anchor="end">0</text><text x="52" y="249" text-anchor="end">25</text><text x="52" y="189" text-anchor="end">50</text><text x="52" y="129" text-anchor="end">75</text><text x="52" y="69" text-anchor="end">100</text>
-              <text x="60" y="326" text-anchor="middle">0</text><text x="144" y="326" text-anchor="middle">15</text><text x="228" y="326" text-anchor="middle">30</text><text x="312" y="326" text-anchor="middle">45</text><text x="396" y="326" text-anchor="middle">60</text><text x="480" y="326" text-anchor="middle">75</text>
-              <text x="492" y="326">min</text>
-            </g>
-
-            <g data-mark="floor">
-              <line class="mk ink" x1="60" y1="280" x2="480" y2="280"/>
-              <text class="t lb" x="476" y="274" text-anchor="end">10% floor</text>
-            </g>
-            <g data-mark="drain">
-              <line class="mk ink" x1="60" y1="64" x2="480" y2="124"/>
-              <text class="t lb" x="476" y="88" text-anchor="end">20% an hour from 100%</text>
-            </g>
-
-            <line class="leader" x1="100" y1="76" x2="100" y2="203"/>
-            <text class="t" x="84" y="218">Two readings. Nothing in between</text>
-            <text class="t" x="84" y="236">was recorded.</text>
-            <path class="chord red" d="M60 64 L480 162.4" mask="url(#mw)"/>
-            <circle class="dot red" cx="60" cy="64" r="5.5"/>
-            <text class="t red lb" x="70" y="58">100%</text>
-            <g class="late endpt">
-              <circle class="dot red" cx="480" cy="162.4" r="5.5"/>
-              <text class="t red lb" x="476" y="184" text-anchor="end">59%</text>
-            </g>
-            <text class="t late final" x="340" y="152" text-anchor="end">32.8% an hour on average</text>
-
-            <g>
-              <rect class="mk band" x="60" y="340" width="420" height="24"/>
-              <text class="t blue lb nohalo" x="270" y="357" text-anchor="middle">macOS thermal level: nominal</text>
-            </g>
-            <g data-mark="serious">
-              <rect class="mk serious" x="60" y="372" width="420" height="24"/>
-              <text class="t lb nohalo" x="270" y="389" text-anchor="middle">serious: the stop rule, not reached</text>
-            </g>
-
-            <g class="ruler">
-              <text class="t" x="532" y="52">battery °C</text>
-              <line class="axis-l" x1="540" y1="64" x2="540" y2="304"/>
-              <path class="axis-l" d="M532 304h8M532 244h8M532 184h8M532 124h8M532 64h8"/>
-              <g class="t mute"><text x="526" y="309" text-anchor="end">30</text><text x="526" y="189" text-anchor="end">40</text><text x="526" y="69" text-anchor="end">50</text></g>
-              <rect class="range" x="541" y="208" width="7" height="60"/>
-              <rect class="range" x="541" y="142" width="7" height="18"/>
-              <text class="t" x="562" y="243">desk 33–38 °C</text>
-              <text class="t" x="562" y="157">bag 42–43.5 °C</text>
-              <g data-mark="heat">
-                <line class="mk ink" x1="540" y1="172" x2="556" y2="172"/>
-                <text class="t lb" x="562" y="178">hold 41 °C</text>
-              </g>
-              <line class="axis-l" x1="540" y1="136" x2="556" y2="136"/>
-              <text class="t" x="562" y="132">pause 44 °C</text>
-              <text class="t mute" x="540" y="332">not read on</text>
-              <text class="t mute" x="540" y="350">this trip</text>
-            </g>
-          </svg>
-
-          <svg class="chart chart-narrow" viewBox="0 -16 300 536" role="img" aria-labelledby="tn-title tn-desc">
-            <title id="tn-title">Bag trip, version 0.1.2: battery 100% to 59% in 75 minutes</title>
-            <desc id="tn-desc">A strip chart. Two battery readings, 100% at minute 0 and 59% at minute 75, are joined by a dashed line. Nothing in between was recorded. macOS’s thermal level was nominal for the whole trip. Marks show the 10% floor, the serious thermal state, the 41 °C battery limit and the drain slope of 20% an hour.</desc>
-            <defs>
-              <mask id="mn" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="490">
-                <path class="draw" d="M54 40 L286 122" pathLength="1" fill="none" stroke="#fff" stroke-width="10"/>
-              </mask>
-            </defs>
-            <text class="t" x="10" y="8">0.1.2 · bag trip</text>
-            <text class="t red" x="286" y="8" text-anchor="end">battery %</text>
-
-            <g class="grid">
-              <line x1="54" y1="40" x2="286" y2="40"/><line x1="54" y1="90" x2="286" y2="90"/><line x1="54" y1="140" x2="286" y2="140"/><line x1="54" y1="190" x2="286" y2="190"/>
-              <line x1="100.4" y1="40" x2="100.4" y2="240"/><line x1="146.8" y1="40" x2="146.8" y2="240"/><line x1="193.2" y1="40" x2="193.2" y2="240"/><line x1="239.6" y1="40" x2="239.6" y2="240"/><line x1="286" y1="40" x2="286" y2="240"/>
-            </g>
-            <g class="axis">
-              <line x1="54" y1="40" x2="54" y2="240"/><line x1="54" y1="240" x2="286" y2="240"/>
-              <path d="M54 240v6M100.4 240v6M146.8 240v6M193.2 240v6M239.6 240v6M286 240v6"/>
-            </g>
-            <g class="t mute">
-              <text x="45" y="245" text-anchor="end">0</text><text x="45" y="195" text-anchor="end">25</text><text x="45" y="145" text-anchor="end">50</text><text x="45" y="95" text-anchor="end">75</text><text x="45" y="45" text-anchor="end">100</text>
-              <text x="54" y="264" text-anchor="middle">0</text><text x="100.4" y="264" text-anchor="middle">15</text><text x="146.8" y="264" text-anchor="middle">30</text><text x="193.2" y="264" text-anchor="middle">45</text><text x="239.6" y="264" text-anchor="middle">60</text><text x="286" y="264" text-anchor="middle">75</text>
-              <text x="54" y="282">minutes in the bag</text>
-            </g>
-
-            <g data-mark="floor">
-              <line class="mk ink" x1="54" y1="220" x2="286" y2="220"/>
-              <text class="t lb" x="286" y="237" text-anchor="end">10% floor</text>
-            </g>
-            <g data-mark="drain">
-              <line class="mk ink" x1="54" y1="40" x2="286" y2="90"/>
-              <line class="mk ink" x1="62" y1="154" x2="82" y2="154"/>
-              <text class="t lb" x="90" y="160">20% an hour from 100%</text>
-            </g>
-
-            <text class="t" x="62" y="186">Two readings. Nothing in</text>
-            <text class="t" x="62" y="204">between was recorded.</text>
-            <path class="chord red" d="M54 40 L286 122" mask="url(#mn)"/>
-            <circle class="dot red" cx="54" cy="40" r="5.5"/>
-            <text class="t red lb" x="64" y="32">100%</text>
-            <g class="late endpt">
-              <circle class="dot red" cx="286" cy="122" r="5.5"/>
-              <text class="t red lb" x="282" y="104" text-anchor="end">59%</text>
-            </g>
-            <text class="t late final" x="286" y="140" text-anchor="end">32.8% an hour on average</text>
-
-            <g>
-              <rect class="mk band" x="54" y="294" width="232" height="24"/>
-              <text class="t blue lb nohalo" x="170" y="311" text-anchor="middle">thermal level: nominal</text>
-            </g>
-            <g data-mark="serious">
-              <rect class="mk serious" x="54" y="326" width="232" height="24"/>
-              <text class="t lb nohalo" x="170" y="343" text-anchor="middle">serious: stop rule, not reached</text>
-            </g>
-
-            <g class="ruler" transform="translate(0 32)">
-              <text class="t" x="54" y="338">battery temperature, °C</text>
-              <text class="t mute" x="54" y="356">not read on this trip</text>
-              <line class="axis-l" x1="54" y1="412" x2="286" y2="412"/>
-              <path class="axis-l" d="M54 412v6M112 412v6M170 412v6M228 412v6M286 412v6"/>
-              <g class="t mute"><text x="54" y="434" text-anchor="middle">30</text><text x="112" y="434" text-anchor="middle">35</text><text x="170" y="434" text-anchor="middle">40</text><text x="228" y="434" text-anchor="middle">45</text><text x="286" y="434" text-anchor="middle">50</text></g>
-              <line class="axis-l" x1="216.4" y1="412" x2="216.4" y2="378"/>
-              <text class="t" x="286" y="374" text-anchor="end">pause 44 °C</text>
-              <g data-mark="heat">
-                <line class="mk ink" x1="181.6" y1="412" x2="181.6" y2="398"/>
-                <text class="t lb" x="177" y="394" text-anchor="end">hold 41 °C</text>
-              </g>
-              <rect class="range" x="88.8" y="446" width="58" height="8"/>
-              <text class="t" x="152" y="455">desk 33–38 °C</text>
-              <rect class="range" x="193.2" y="464" width="17.4" height="8"/>
-              <text class="t" x="187" y="473" text-anchor="end">bag 42–43.5 °C</text>
-            </g>
-          </svg>
-        <figcaption class="cap">Version 0.1.2. One trip, recorded by the author. Source: <a href="https://github.com/hmrdkn-labs/agent-awake/blob/5df817d34c8b21b3b2fa51d54ec374c6bf40c268/CHANGELOG.md#L26-L27">CHANGELOG.md, lines 26–27</a>. The ruler marks the limits and the author’s measured ranges (42–43.5&nbsp;°C after half an hour working in a bag). It is not a reading from this trip.</figcaption>
+      <figure class="strip-fig" id="lid">
+        <h3 class="trip-h">101 minutes with the lid closed</h3>
+        <p class="prose">On 22 October the lid was closed and the Mac on battery from 12:48 UTC. The heat hold was on from 12:52 to 14:33, 101 of those minutes with the lid closed. The battery went from 89% to 65%, and the battery temperature passed the 41&nbsp;°C hold line and stayed under the 44&nbsp;°C pause line.</p>
+        {{LID_CHART}}
+        <p class="hint hint-lid">Scroll the chart sideways to see all of it.</p>
+        <p class="readout" id="lid-readout" aria-live="polite" hidden>Move over the chart, or focus it and press the arrow keys, to read one minute of the log.</p>
+        <figcaption class="cap">Every minute of the run, plus ten minutes each side, from the app’s strain log on 22 October 2026 (UTC). Lanes are the log’s own columns, as in the chart above: <code>battery_pct</code>, <code>battery_c</code>, and the on/off columns. The 10% floor and the 41 and 44&nbsp;°C lines are the stop rules; the 20% an hour line starts at the charge when the hold began. Shaded: more than 10&nbsp;minutes between rows, read as the Mac asleep. Nothing is filled in between rows. MacBook Pro M4 Pro, Agent Awake 0.1.3 or 0.1.4. Data: <code>site/data/strain-lid-run.tsv</code> in the site source.</figcaption>
       </figure>
       <div class="strip-text">
-        <table class="readings">
-          <caption>Readings</caption>
-          <thead><tr><th scope="col">Reading</th><th scope="col">Minute</th><th scope="col">Battery</th><th scope="col">macOS thermal level</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Start</th><td>0</td><td>100%</td><td>nominal</td></tr>
-            <tr><th scope="row">End</th><td>75</td><td>59%</td><td>nominal</td></tr>
-          </tbody>
-        </table>
-        <p class="prose">100% − 59% = 41% of the battery in 75&nbsp;minutes. 41 ÷ 1.25&nbsp;h = 32.8% an hour on average.</p>
+        {{LID_TABLE}}
+        <p class="prose">89% − 65% = 24% of the battery over 101&nbsp;minutes. 24 ÷ 101 × 60 = 14.3% an hour on average.</p>
         <fieldset class="rules-set">
           <legend>Four stop rules</legend>
           <p class="prose">Lid-closed mode gives sleep back to macOS when any of these holds.</p>
@@ -312,9 +168,9 @@
           <ul class="rules">
             <li class="all"><label><input type="radio" name="rule" value="" checked>All marks</label></li>
             <li><label><input type="radio" name="rule" value="floor">The battery reaches 10%.</label></li>
-            <li><label><input type="radio" name="rule" value="serious">macOS reports a serious thermal state.</label></li>
+            <li><label><input type="radio" name="rule" value="serious">macOS reports a serious thermal state. The log does not record that level on its own, so the chart has no mark for it.</label></li>
             <li><label><input type="radio" name="rule" value="heat">The battery temperature exceeds 41&nbsp;°C.</label></li>
-            <li><label><input type="radio" name="rule" value="drain">The battery drains faster than 20% an hour. This trip averaged 32.8% an hour.</label></li>
+            <li><label><input type="radio" name="rule" value="drain">The battery drains faster than 20% an hour. This run averaged 14.3% an hour.</label></li>
           </ul>
         </fieldset>
       </div>
@@ -360,7 +216,7 @@
         <summary>Does it drain the battery?</summary>
         <div class="prose">
           <p>It keeps the Mac awake only while an agent is working. When the last one finishes, normal sleep comes back, and the screen still turns off and locks to save battery.</p>
-          <p>With the lid closed, lid-closed mode gives sleep back at 10% battery or lower while on battery power, when macOS reports a serious thermal state, when the battery temperature exceeds 41 °C, or when the battery drains faster than 20% an hour. The one recorded trip, 75 minutes in a bag, used 41% of the battery: <a href="#bag">the chart</a> shows it.</p>
+          <p>With the lid closed, lid-closed mode gives sleep back at 10% battery or lower while on battery power, when macOS reports a serious thermal state, when the battery temperature exceeds 41 °C, or when the battery drains faster than 20% an hour. In one recorded run with the lid closed on battery, 101 minutes used 24% of the battery: <a href="#bag">the chart</a> shows it.</p>
         </div>
       </details>
       <details>

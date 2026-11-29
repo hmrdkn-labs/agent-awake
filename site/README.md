@@ -2,16 +2,17 @@
 
 The landing page for Agent Awake, at https://agentawake.hamardikan.com/. Plain HTML and CSS with one small script (`page.js`). No framework, no bundler, no third-party requests, no analytics. Served by a Cloudflare Worker with static assets only (`wrangler.jsonc`, no `main`).
 
-`NOTES.md` is the spec: concept, the bag-trip chart, image prompts, page order and the claims table. Every sentence on the page maps to a row in that table.
+`NOTES.md` is the spec: concept, the strain-log charts, image prompts, page order and the claims table. Every sentence on the page maps to a row in that table.
 
 ## Layout
 
 - `src/index.html`, `src/404.html`: the pages. `{{PLACEHOLDERS}}` in `index.html` are filled at build time.
-- `src/style.css`, `src/page.js`: styles and script (header surface, chart motion, Copy).
+- `src/style.css`, `src/page.js`: styles and script (header surface, chart readout, Copy).
 - `src/assets/`: fonts (Bricolage Grotesque 800, Instrument Sans 400 and 600, Latin subset, OFL licences in `fonts/`), AVIF and WebP of the four generated images, and the webp Settings capture and icon cut from `assets/` in the repo root.
 - `src/_headers`, `src/robots.txt`, `src/favicon.svg`, `src/apple-touch-icon.png`, `src/og.png`.
 - `scripts/build.sh`: builds `dist/`.
 - `scripts/agent-graphic.mjs`, `scripts/agent-graphic.json`: the agents signal matrix, drawn at build time into `{{AGENT_GRAPHIC}}`.
+- `scripts/night-chart.mjs`: draws the strain-log chart from `data/*.tsv` (one line in `build.sh` calls it).
 
 ## Build
 
@@ -37,8 +38,8 @@ Run it with the Cloudflare token for this Worker only. No account or zone IDs be
 ## Things to keep true
 
 - No claim without a row in the claims table in `NOTES.md`. No agent count, no "free", no competitor names, no star or download counts.
-- The chart draws only the two recorded readings and the dashed line between them. Never a battery curve.
-- The chart is fully drawn in the markup. JS only adds the one-time chord animation, and only when `prefers-reduced-motion: no-preference`.
+- The charts draw only rows of the committed strain-log fixtures in `data/`, one point per logged minute. A gap of more than 10 minutes is drawn as a gap, never interpolated. The build never reads `~/.agent-awake`.
+- The charts are fully drawn in the markup. JS only adds the scrub readout (pointer or arrow keys); nothing animates.
 - CSP stays strict: no inline script or style, no third-party origins.
 - Phone first load stays under 300 KB.
 - Colour pairs stay at 4.5:1 for text and 3:1 for UI and focus. Two font families, three sizes below the hero.
