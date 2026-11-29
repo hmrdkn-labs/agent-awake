@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New app icon: a flat crescent moon with the amber `>_` prompt, drawn as vector art (`assets/brand/icon.svg`) in the website's night colours. It replaces the glossy render.
 - When lid-closed mode lets go with the lid closed, the helper now retries the "sleep now" request every 5
   seconds for up to a minute, as long as macOS reports that closing the lid should sleep the Mac. Before, a
   single attempt 2 seconds later could be skipped (possibly because that report was still stale), and the Mac

@@ -21,6 +21,7 @@ full-bleed hero type, two font families, a palette from the subject, custom imag
   buttons, the brew command with `tabular-nums`). Both OFL, Latin subset woff2, self-hosted. Sizes below
   the hero: 2rem to 3.25rem (h2), 1.125rem (body, h3 in 600), 0.9375rem (captions, lists, notes, chart labels).
 - **Colour:** `--bg #0b1a24`, `--surface #12283a`, `--text #e6eef2`, `--muted #9db2bf`, `--accent #f0a63a`
+- **Icon:** drawn in code, not generated: source `assets/brand/icon.svg` (app icon, 824 px tile) and `icon-small.svg` (full-bleed, thicker shapes; favicon, header, apple-touch-icon). `scripts/make-icon.sh` builds the icns and `icon.png`; the site copies are rendered from the small SVG with `scripts/render-svg.mjs`.
   (the one accent: button fill, focus ring, the battery dots and chord), `--dawn #dce6ec` with ink text
   and `--dawn-muted #3f5664`. Amber is never text on dawn (1.62:1). No gradients in CSS; light lives in the images.
 - **Images:** four generated paintings (gouache style, shared style line), one per place; real captures stay real.

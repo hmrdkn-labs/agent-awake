@@ -209,7 +209,7 @@ publish) and exits, and `--schedule` runs it every 5 minutes until it's released
 ties the Login Items and helper approval to it, so a fresh copy somewhere else asks again.
 
 The helper only runs from the signed `.app`, not from `swift run`. `scripts/make-icon.sh` rebuilds the
-icon from `assets/brand/icon-source.png`. The Mac App Store isn't possible, because its sandbox forbids
+icon from `assets/brand/icon.svg`. The Mac App Store isn't possible, because its sandbox forbids
 the privileged helper.
 
 ## License
