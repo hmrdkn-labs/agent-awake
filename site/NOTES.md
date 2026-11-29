@@ -108,6 +108,7 @@ source width) and 1024; the tool does not make 2400.
 
 - Real: `assets/img/agents-*.webp` (Settings, Agents) and the app icon. Generated images are illustration only.
 - Missing: a menu bar panel capture, a screen recording, a phone ping capture. Listed for Dika.
+- The hero has a marked capture slot: the `CAPTURE SLOT` comment after the trust line in `src/index.html`. Shot list: `docs/launch/captures.md`.
 
 ## Claims table
 

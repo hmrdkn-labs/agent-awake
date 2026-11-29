@@ -11,6 +11,8 @@ Record these on your Mac and phone. Real captures only, no mock-ups or generated
 | 4 | `demo.gif` | GIF, 3 MB or less, cut from #3 | README, at the `demo:` comment under the screenshots |
 | 5 | `social-preview.png` | PNG, 1280x640 | repo Settings → Social preview (audit change 5) |
 
+Site: the hero has a marked slot (`CAPTURE SLOT` comment in `site/src/index.html`); the site budget is 200 KB first load, so the video must load lazily or after interaction.
+
 ## 1. Menu bar panel, two agents working
 
 1. Settings → Agents: connect Claude Code and Codex (README, "Supported agents").
