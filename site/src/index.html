@@ -111,33 +111,9 @@
     <div class="agents-grid">
       <div>
         <p class="prose">Connect each one once in Settings. Connecting adds the hooks next to yours and keeps a backup. Disconnect removes exactly what it added.</p>
-        <h3 id="g-needs">Tells it when they start, finish and need you</h3>
-        <ul class="agent-list" aria-labelledby="g-needs">
-          <li>Claude Code</li>
-          <li>Codex</li>
-          <li>Gemini CLI</li>
-          <li>Qwen Code</li>
-          <li>Factory Droid</li>
-          <li>GitHub Copilot</li>
-          <li>Devin Local</li>
-          <li>OpenCode</li>
-          <li>Kilo Code</li>
-          <li>Amp</li>
-          <li>oh-my-pi</li>
-          <li>pi</li>
-        </ul>
-        <h3 id="g-done">Tells it when they start and finish</h3>
-        <ul class="agent-list" aria-labelledby="g-done">
-          <li>Antigravity</li>
-          <li>Cursor</li>
-          <li>Windsurf Cascade</li>
-          <li>Kiro</li>
-          <li>Goose</li>
-          <li>Augment (Auggie)</li>
-          <li>Junie CLI</li>
-        </ul>
+        {{AGENT_GRAPHIC}}
         <p class="prose">Without any setup it also notices herdr panes, and oh-my-pi, Codex and Zed turns.</p>
-        <p class="cap">Names: <a href="https://github.com/hmrdkn-labs/agent-awake/blob/5df817d34c8b21b3b2fa51d54ec374c6bf40c268/Sources/AgentAwakeCore/AgentCatalog.swift#L48-L107">AgentCatalog.swift, lines 48–107</a>. Signals: <a href="https://github.com/hmrdkn-labs/agent-awake/blob/5df817d34c8b21b3b2fa51d54ec374c6bf40c268/README.md#L71-L90">README.md, lines 71–90</a>.</p>
+        <p class="cap">Names: <a href="https://github.com/hmrdkn-labs/agent-awake/blob/2d05d45d919c4528b7ba4d8a312ed63174e80258/Sources/AgentAwakeCore/AgentCatalog.swift#L48-L107">AgentCatalog.swift, lines 48–107</a>. Signals: <a href="https://github.com/hmrdkn-labs/agent-awake/blob/2d05d45d919c4528b7ba4d8a312ed63174e80258/README.md#L72-L101">README.md, lines 72–101</a>.</p>
       </div>
       <figure class="shot">
         <img src="/assets/img/agents-560.webp" srcset="/assets/img/agents-560.webp 560w, /assets/img/agents-1120.webp 1120w" sizes="(min-width: 960px) 560px, calc(100vw - 40px)" width="560" height="514" loading="lazy" alt="Agent Awake Settings, Agents tab. Claude Code and Antigravity show Connected. Codex shows One more step. Qwen Code, oh-my-pi and pi show Connect. Under Detected without setup, herdr panes show Automatic.">
@@ -146,7 +122,7 @@
     </div>
     <div class="prose hooks">
       <h3>Hooks stay out of the way</h3>
-      <p>The hooks report to the app without approving or denying tools. They normally return at once. If the app is not running, they do nothing.</p>
+      <p>The hooks report to the app without approving or denying tools. They normally return at once. If the app is not running, they hold no tools and report no sessions, though a fixed reply that an agent's own protocol expects may still print.</p>
       <p>The one time they wait is when the Mac is hot or almost out of memory. The agent pauses before its next tool call, up to ten minutes per call, then goes on. Antigravity, Cursor, Windsurf and Amp have no hook that can wait, so they are not held.</p>
     </div>
   </div>

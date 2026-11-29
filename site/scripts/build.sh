@@ -127,6 +127,7 @@ for page in index.html 404.html; do
   for k in $PLACEHOLDERS; do
     html="${html//"{{$k}}"/${!k}}"
   done
+  html="${html//"{{AGENT_GRAPHIC}}"/$(node "$ROOT/scripts/agent-graphic.mjs")}"
   printf '%s\n' "$html" > "$OUT/$page"
 done
 if grep -rn '{{' "$OUT" --include='*.html'; then

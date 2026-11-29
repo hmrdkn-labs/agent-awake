@@ -75,8 +75,6 @@ h3{margin:0 0 8px;font:600 var(--text-body)/1.4 var(--sans)}
 .agents-grid{display:grid;gap:40px;margin-top:40px}
 @media (min-width:960px){.agents-grid{grid-template-columns:minmax(0,1fr) 560px;column-gap:72px;align-items:start}.agents-grid .shot{position:sticky;top:96px}}
 .agents-grid h3{margin:28px 0 4px}
-.agent-list{list-style:none;padding:0;margin:0 0 32px;columns:2;column-gap:32px;max-width:640px}
-.agent-list li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--rule);font-weight:600;line-height:1.35}
 .shot img{width:100%;max-width:560px;border-radius:8px}
 .cap{margin-top:12px;font-size:var(--text-sm);color:var(--muted);max-width:70ch}
 .hooks{margin-top:56px}
@@ -220,3 +218,27 @@ html:not(.js) .rules input,html:not(.js) .rules .all{display:none}
 .msgs b{font-weight:600}
 .msgs li span{color:var(--muted);font-size:var(--text-sm)}
 .msgs figcaption{margin-top:12px;color:var(--muted);font-size:var(--text-sm)}
+
+/* round2: agent-graphic */
+.ag{width:100%;max-width:520px;margin-top:20px;border-collapse:collapse;font-size:var(--text-sm)}
+.ag-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ag th,.ag td{padding:0}
+.ag thead th{width:48px;padding-bottom:6px;vertical-align:bottom;font-weight:400;line-height:1.2;color:var(--muted)}
+.ag thead th:first-child{width:auto}
+.ag thead th:last-child,.ag td:last-child{width:60px;padding-left:12px}
+.ag-g{padding:28px 0 10px!important;text-align:left;font:600 var(--text-body)/1.4 var(--sans)}
+.ag tbody:first-of-type .ag-g{padding-top:4px!important}
+.ag tbody tr+tr{border-top:1px solid var(--rule)}
+.ag tbody th[scope=row]{text-align:left;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.ag tbody a{display:flex;align-items:center;min-height:40px;padding-right:8px;text-decoration:none}
+.ag tbody a:hover{text-decoration:underline}
+.ag-m{display:block;width:48px;height:32px;flex:none}
+.ag td .ag-m{width:100%;height:auto}
+.ag-d{fill:var(--accent)}
+.ag-l{fill:none;stroke:var(--accent);stroke-width:2;stroke-opacity:.45}
+.ag-o{fill:none;stroke:var(--muted);stroke-width:1.5}
+.ag-p{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round}
+.ag-legend{list-style:none;padding:0;margin:12px 0 32px}
+.ag-legend li{display:flex;align-items:center}
+.ag-legend .ag-m{margin:0 -8px 0 -18px}
+@media (max-width:360px){.ag thead th,.ag td{width:40px}.ag thead th:last-child,.ag td:last-child{width:48px;padding-left:8px}}

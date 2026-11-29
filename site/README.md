@@ -11,6 +11,7 @@ The landing page for Agent Awake, at https://agentawake.hamardikan.com/. Plain H
 - `src/assets/`: fonts (Bricolage Grotesque 800, Instrument Sans 400 and 600, Latin subset, OFL licences in `fonts/`), AVIF and WebP of the four generated images, and the webp Settings capture and icon cut from `assets/` in the repo root.
 - `src/_headers`, `src/robots.txt`, `src/favicon.svg`, `src/apple-touch-icon.png`, `src/og.png`.
 - `scripts/build.sh`: builds `dist/`.
+- `scripts/agent-graphic.mjs`, `scripts/agent-graphic.json`: the agents signal matrix, drawn at build time into `{{AGENT_GRAPHIC}}`.
 
 ## Build
 
@@ -41,4 +42,4 @@ Run it with the Cloudflare token for this Worker only. No account or zone IDs be
 - CSP stays strict: no inline script or style, no third-party origins.
 - Phone first load stays under 300 KB.
 - Colour pairs stay at 4.5:1 for text and 3:1 for UI and focus. Two font families, three sizes below the hero.
-- If the agent list changes in `Sources/AgentAwakeCore/AgentCatalog.swift` or the README table, update the agent list in `src/index.html`.
+- If the agent list changes in `Sources/AgentAwakeCore/AgentCatalog.swift` or the README table, update `scripts/agent-graphic.json` (name, link, signals, whether its hook can wait) and claims 40–43 in `NOTES.md`.

@@ -1,0 +1,21 @@
+[
+  { "id": "claude", "name": "Claude Code", "url": "https://claude.com/product/claude-code", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "codex", "name": "Codex", "url": "https://openai.com/codex/", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "gemini", "name": "Gemini CLI", "url": "https://geminicli.com/", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "qwen", "name": "Qwen Code", "url": "https://github.com/QwenLM/qwen-code", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "droid", "name": "Factory Droid", "url": "https://factory.com/", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "copilot", "name": "GitHub Copilot", "url": "https://github.com/features/copilot", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "devin", "name": "Devin Local", "url": "https://devin.ai/", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "opencode", "name": "OpenCode", "url": "https://opencode.ai/", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "kilo", "name": "Kilo Code", "url": "https://kilo.ai/", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "amp", "name": "Amp", "url": "https://ampcode.com/", "start": true, "finish": true, "needsYou": true, "hold": false },
+  { "id": "omp", "name": "oh-my-pi", "url": "https://github.com/can1357/oh-my-pi", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "pi", "name": "pi", "url": "https://pi.dev/", "start": true, "finish": true, "needsYou": true, "hold": true },
+  { "id": "antigravity", "name": "Antigravity", "url": "https://antigravity.google/", "start": true, "finish": true, "needsYou": false, "hold": false },
+  { "id": "cursor", "name": "Cursor", "url": "https://cursor.com/", "start": true, "finish": true, "needsYou": false, "hold": false },
+  { "id": "windsurf", "name": "Windsurf Cascade", "url": "https://windsurf.com/", "start": true, "finish": true, "needsYou": false, "hold": false },
+  { "id": "kiro", "name": "Kiro", "url": "https://kiro.dev/", "start": true, "finish": true, "needsYou": false, "hold": true },
+  { "id": "goose", "name": "Goose", "url": "https://goose-docs.ai/", "start": true, "finish": true, "needsYou": false, "hold": true },
+  { "id": "auggie", "name": "Augment (Auggie)", "url": "https://www.augmentcode.com/", "start": true, "finish": true, "needsYou": false, "hold": true },
+  { "id": "junie", "name": "Junie CLI", "url": "https://junie.jetbrains.com/", "start": true, "finish": true, "needsYou": false, "hold": true }
+]
