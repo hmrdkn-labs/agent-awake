@@ -13,6 +13,7 @@ The landing page for Agent Awake, at https://agentawake.hamardikan.com/. Plain H
 - `scripts/build.sh`: builds `dist/`.
 - `scripts/agent-graphic.mjs`, `scripts/agent-graphic.json`: the agents signal matrix, drawn at build time into `{{AGENT_GRAPHIC}}`.
 - `scripts/og.mjs`, `scripts/og/template.html`: render `src/og.jpg` (1200×630) and `../assets/screenshots/social-preview.png` (1280×640, for the GitHub social preview; the owner uploads it) from the built page. Run by hand after `npm run build`: `NODE_PATH=~/.cache/agent-awake-pw/node_modules node scripts/og.mjs`. Not called from `build.sh`; commit the new images when the chart or the agent list changes.
+- `scripts/verify.mjs`: the audit and screenshot harness for a built `dist/`. Run by hand: `NODE_PATH=~/.cache/agent-awake-pw/node_modules node scripts/verify.mjs dist <out-dir>`. Uses the same Playwright install in `~/.cache/agent-awake-pw` as `og.mjs` (one-time setup in the header of `../scripts/make-icon.sh`).
 - `scripts/night-chart.mjs`: draws the strain-log chart from `data/*.tsv` (one line in `build.sh` calls it).
 
 ## Build

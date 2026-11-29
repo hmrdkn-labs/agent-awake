@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Rasterises SVGs to transparent PNGs with the Chrome that Playwright installed in ~/.cache/agent-awake-pw
+// Rasterises SVGs to transparent PNGs with the Chromium that Playwright installed in ~/.cache/agent-awake-pw
 // (ImageMagick's own SVG renderer drops strokes). Usage: render-svg.mjs <in.svg>:<size>:<out.png> ...
+// One-time setup for the renderer (needs Node and npm):
+//   mkdir -p ~/.cache/agent-awake-pw && cd ~/.cache/agent-awake-pw && npm init -y && npm install playwright && npx playwright install chromium
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';

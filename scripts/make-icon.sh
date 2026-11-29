@@ -3,7 +3,9 @@
 #   assets/brand/icon.svg        1024 canvas, 824px rounded tile with 100px margins (the macOS icon grid)
 #   assets/brand/icon-small.svg  full-bleed variant with thicker shapes, used for pixel sizes up to 64
 # icon.png gets the standard soft shadow outside the tile; the SVG itself is flat.
-# SVGs are rasterised by scripts/render-svg.mjs (Playwright's Chrome in ~/.cache/agent-awake-pw).
+# SVGs are rasterised by scripts/render-svg.mjs, which uses Playwright's Chromium from ~/.cache/agent-awake-pw.
+# One-time setup for the renderer (needs Node and npm):
+#   mkdir -p ~/.cache/agent-awake-pw && cd ~/.cache/agent-awake-pw && npm init -y && npm install playwright && npx playwright install chromium
 set -eu
 cd "$(dirname "$0")/.."
 OUT=assets/brand/icon.png
