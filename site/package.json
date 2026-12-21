@@ -1,12 +1,13 @@
 {
   "name": "agent-awake-site",
   "private": true,
+  "type": "module",
   "description": "Static landing page for Agent Awake, served by a Cloudflare Worker with static assets.",
   "scripts": {
     "build": "bash scripts/build.sh",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && cf deploy ./dist"
   },
   "devDependencies": {
-    "wrangler": "^4.168.0"
+    "cf": "^1.2.0"
   }
 }
