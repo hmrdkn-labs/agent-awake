@@ -1,6 +1,6 @@
 # Agent Awake site
 
-The landing page for Agent Awake, at https://agentawake.hamardikan.com/. Plain HTML and CSS with one small script (`page.js`). No framework, no bundler, no third-party requests, no analytics. Served by a Cloudflare Worker with static assets only (`wrangler.jsonc`, no `main`).
+The landing page for Agent Awake, at https://agentawake.hamardikan.com/. Plain HTML and CSS with one small script (`page.js`). No framework, no bundler, no third-party requests, no analytics. Served by a Cloudflare Worker with static assets only (`cloudflare.config.ts`, no entrypoint).
 
 `NOTES.md` is the spec: concept, the strain-log charts, image prompts, page order and the claims table. Every sentence on the page maps to a row in that table.
 
@@ -19,7 +19,7 @@ The landing page for Agent Awake, at https://agentawake.hamardikan.com/. Plain H
 ## Build
 
 ```sh
-npm install        # wrangler only
+npm install        # cf only
 npm run build      # bash scripts/build.sh -> dist/
 ```
 
@@ -32,7 +32,7 @@ To look at it: `python3 -m http.server -d dist <free port>`. The python server d
 ## Deploy
 
 ```sh
-npm run deploy     # builds, then wrangler deploy
+npm run deploy     # builds, then cf deploy ./dist
 ```
 
 Run it with the Cloudflare token for this Worker only. No account or zone IDs belong in this repo.
